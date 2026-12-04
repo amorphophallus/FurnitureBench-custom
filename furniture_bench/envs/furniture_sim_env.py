@@ -77,11 +77,13 @@ class FurnitureSimEnv(gym.Env):
         ctrl_mode: str = "osc",
         ee_laser: bool = False,
         depth_positive_meters: bool = False,
+        target_color: str = None,
         **kwargs,
     ):
         """
         Args:
-            furniture (str): Specifies the type of furniture. Options are 'lamp', 'square_table', 'desk', 'drawer', 'cabinet', 'round_table', 'stool', 'chair', 'one_leg'.
+            furniture (str): Furniture task, including 'one_leg' and 'colored_one_leg'.
+            target_color (str): Required for colored_one_leg; fixed before reset.
             num_envs (int): Number of parallel environments.
             resize_img (bool): If true, images are resized to 224 x 224.
             obs_keys (list): List of observations for observation space (i.e., RGB-D image from three cameras, proprioceptive states, and poses of the furniture parts.)
@@ -107,12 +109,15 @@ class FurnitureSimEnv(gym.Env):
 
         self.assemble_idx = 0
         # Furniture for each environment (reward, reset).
-        self.furnitures = [furniture_factory(furniture) for _ in range(num_envs)]
+        self.furnitures = [
+            furniture_factory(furniture, target_color=target_color)
+            for _ in range(num_envs)
+        ]
 
         if num_envs == 1:
             self.furniture = self.furnitures[0]
         else:
-            self.furniture = furniture_factory(furniture)
+            self.furniture = furniture_factory(furniture, target_color=target_color)
 
         self.debug = bool(kwargs.get("debug", False))
         self.assembly_debug = bool(kwargs.get("assembly_debug", self.debug))
@@ -1476,6 +1481,8 @@ class FurnitureSimEnv(gym.Env):
             reset_franka: If True, then reset the franka for this env
             reset_parts: If True, then reset the part poses for this env
         """
+        if reset_parts and self.furniture_name == "colored_one_leg":
+            self.furnitures[env_idx].shuffle_slots()
         self.furnitures[env_idx].reset()
         if self.randomness == Randomness.LOW and not self.init_assembled:
             self.furnitures[env_idx].randomize_init_pose(
@@ -1732,9 +1739,9 @@ class FurnitureSimEnv(gym.Env):
             Tuple (action for the assembly task, skill complete mask)
         """
         assert self.num_envs == 1  # Only support one environment for now.
-        if self.furniture_name not in ["one_leg", "cabinet", "lamp", "round_table"]:
+        if self.furniture_name not in ["one_leg", "colored_one_leg", "cabinet", "lamp", "round_table"]:
             raise NotImplementedError(
-                "[one_leg, cabinet, lamp, round_table] are supported for scripted agent"
+                "[one_leg, colored_one_leg, cabinet, lamp, round_table] are supported for scripted agent"
             )
 
         if self.assemble_idx > len(self.furniture.should_be_assembled):

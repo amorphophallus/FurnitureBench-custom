@@ -37,6 +37,7 @@ config: Dict[str, Any] = {
         "max_gripper_width": {
             "square_table": 0.065,
             "one_leg": 0.065,
+            "colored_one_leg": 0.065,
             "desk": 0.065,
             "stool": 0.065,
             "chair": 0.065,
@@ -454,6 +455,9 @@ config: Dict[str, Any] = {
             },
         },
         "one_leg": {
+            "total_reward": 1.0,
+        },
+        "colored_one_leg": {
             "total_reward": 1.0,
         },
         "desk": {

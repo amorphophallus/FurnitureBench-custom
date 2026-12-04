@@ -28,6 +28,10 @@ We elaborate on the real-world environment setup guide and tutorials in our [onl
 FurnitureSim is a simulator based on Isaac Gym. FurnitureSim works on Ubuntu and Python 3.8+. Please refer to [Installing FurnitureSim](https://clvrai.github.io/furniture-bench/docs/getting_started/installing_furniture_sim.html) and [How to Use FurnitureSim](https://clvrai.github.io/furniture-bench/docs/tutorials/furniture_sim.html) for more details about FurnitureSim.
 
 
+The [colored one-leg task](docs/colored_one_leg.md) adds red, yellow, blue, and
+green legs, shuffled reset slots, and a required target color fixed before the
+episode starts.
+
 ## Citation
 
 If you find FurnitureBench useful for your research, please cite this work:

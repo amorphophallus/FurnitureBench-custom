@@ -1,6 +1,7 @@
 from furniture_bench.furniture.cabinet import Cabinet
 from furniture_bench.furniture.furniture import Furniture
 from furniture_bench.furniture.one_leg import OneLeg
+from furniture_bench.furniture.colored_one_leg import ColoredOneLeg
 from furniture_bench.furniture.stool import Stool
 from furniture_bench.furniture.square_table import SquareTable
 from furniture_bench.furniture.round_table import RoundTable
@@ -14,7 +15,11 @@ from furniture_bench.furniture.scans.factory_peg_hole import FactoryPegHole
 from furniture_bench.furniture.scans.factory_nut_bolt import FactoryNutBolt
 
 
-def furniture_factory(furniture: str) -> Furniture:
+def furniture_factory(furniture: str, *, target_color=None) -> Furniture:
+    if furniture == "colored_one_leg":
+        return ColoredOneLeg(target_color)
+    if target_color is not None:
+        raise ValueError("target_color is only supported for colored_one_leg")
     if furniture == "square_table":
         return SquareTable()
     elif furniture == "desk":

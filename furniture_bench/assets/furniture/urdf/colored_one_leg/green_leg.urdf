@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<robot name="colored_green_leg">
+    <link name="square_table_leg4">
+        <visual>
+            <geometry>
+                <mesh filename="../mesh/square_table/square_table_leg4.obj" scale="1 1 1"/>
+            </geometry>
+            <material name="green">
+                <color rgba="0.02 0.75 0.06 1"/>
+            </material>
+        </visual>
+        <collision>
+            <geometry>
+                <mesh filename="../mesh/square_table/square_table_leg4.obj" scale="1 1 1"/>
+            </geometry>
+            <sdf resolution="512"/>
+        </collision>
+    </link>
+</robot>
